@@ -694,7 +694,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ar=n=>Number(n).toLocaleString('ar-SA');
 const ord=["الأول","الثاني","الثالث","الرابع"];
-const local=location.protocol==='file:'||/github\.io$/.test(location.hostname);
+const local=location.protocol==='file:'||/github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const href=(f,p)=>encodeURI(DIR+FILES[f-1])+'#page='+p;
 const LOGO=$('#brand img').src;
 const cnt=(d,s)=>I.filter(x=>x.d===d&&(s==null||x.s===s));
