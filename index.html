@@ -2,7 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f4c75">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تميز المشكاة">
 <title>ملف التميز - ثانوية المشكاة</title>
 <meta name="claude:search" content="تغطي المجالات الأربعة: الإدارة المدرسية والتعليم والتعلم ونواتج التعلم والبيئة المدرسية. شاشة عرض تفاعلية لملف التميز المدرسي لمجال الإدارة المدرسية: دائرة كبيرة تضم المعيارين ومؤشراتهما السبعة، وبالضغط على أي مؤشر تظهر إحصاءاته وإنفوجرافيك وقائمة شواهده مع روابط مباشرة لصفحات الملفات. تصميم عربي من اليمين لليسار بألوان الأخضر والأحمر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -353,6 +359,53 @@ body{padding-top:0}
 .gl .ft{flex:none;width:44px;text-align:center;font-size:11px;font-weight:800;border-radius:8px;padding:3px 0;color:#fff;background:#1f78b4;letter-spacing:.3px}
 .gl .ft.mp4{background:#b08a35}.gl .ft.jpg{background:#4fa8dc}
 .gl .tg{margin-inline-start:auto;flex:none;font-size:11.5px;font-weight:700;color:var(--mute);background:#f1f6fa;border-radius:999px;padding:1px 8px}
+/* stage tabs higher, away from ring */
+@media(min-width:701px){.stg{top:var(--stgT,160px);transform:none;transition:top .2s}}
+/* back button */
+.backb{position:fixed;left:max(1.6vw,12px);bottom:max(18px,env(safe-area-inset-bottom));z-index:9;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px 0 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#0f4c75,#1f78b4);color:#fff;font:800 16px "Cairo","Tajawal",sans-serif;box-shadow:0 14px 30px -14px rgba(15,76,117,.8),inset 0 -3px 0 #e3c77a;cursor:pointer;transition:transform .2s}
+.backb:hover{transform:translateY(-2px)}
+.backb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.backb[hidden]{display:none}
+/* install chip */
+.inst{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));z-index:10;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:8px 8px 8px 14px;border-radius:999px;background:#fff;color:var(--navy);font:700 14px "Tajawal",sans-serif;box-shadow:0 16px 34px -16px rgba(15,76,117,.7),inset 0 0 0 1.5px #e3c77a}
+.inst[hidden]{display:none}
+.inst img{width:34px;height:34px;border-radius:50%;flex:none;object-fit:contain;background:#fff}
+.inst b{font-family:"Cairo",sans-serif;font-weight:800;white-space:nowrap}
+.inst .go{border:0;border-radius:999px;background:linear-gradient(135deg,#0f4c75,#1f78b4);color:#fff;font:800 13px "Cairo",sans-serif;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.inst .x{border:0;background:none;color:var(--mute);font-size:20px;line-height:1;cursor:pointer;padding:4px 6px}
+.ios{position:fixed;left:12px;right:12px;bottom:max(140px,calc(env(safe-area-inset-bottom) + 130px));z-index:11;background:#fff;border-radius:20px;padding:16px;text-align:center;color:#12324a;font:600 15px/1.8 "Tajawal",sans-serif;box-shadow:0 20px 44px -18px rgba(15,76,117,.75);border-top:4px solid #b8913a;max-width:520px;margin:auto}
+.ios[hidden]{display:none}
+.ios b{color:var(--navy);font-family:"Cairo",sans-serif}
+/* phones */
+@media(max-width:700px){
+ .backb{left:10px;min-height:46px;padding:0 16px 0 12px;font-size:15px}
+ .inst{bottom:76px}
+ .stg{bottom:max(14px,env(safe-area-inset-bottom))}
+ main{padding-bottom:90px}
+ .pn{flex-wrap:wrap;gap:8px}.pn .btn{flex:1 1 140px}
+}
+/* ===== phone layout ===== */
+@media(max-width:700px){
+ html body header.top,html body header.top.sm{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand acts" "tt tt";align-items:center;gap:6px 10px;min-height:0;padding:10px 12px 12px;margin:8px 8px 0;border-radius:24px}
+ html body header.top .bw{grid-area:brand;min-width:0}
+ html body header.top .acts{grid-area:acts;gap:6px}
+ html body header.top .tt{grid-area:tt;display:flex;gap:2px;font-size:12.5px;line-height:1.5;padding-top:6px;border-top:1px dashed #d6e6f2}
+ html body header.top .tt strong,html body header.top.sm .tt strong{font-size:21px;line-height:1.3;white-space:nowrap}
+ html body header.top .tt::after{display:none}
+ html body .brand{padding:2px 4px;gap:8px}
+ html body .brand img,html body header.top.sm .brand img{width:46px}
+ html body .brand b{font-size:16px;white-space:nowrap}
+ html body header.top .btn.hb{min-height:42px;min-width:42px;padding:0 10px}
+ html body header.top .btn.fs{display:none}
+ html body .stg{position:static;transform:none;flex-direction:row;justify-content:center;gap:8px;margin:10px 8px 0}
+ html body .stb{transform:none;border-radius:999px;min-height:42px;padding:0 14px;font-size:14px;flex:1 1 0;justify-content:center;max-width:220px}
+ html body .stb.on{box-shadow:0 10px 22px -12px rgba(15,76,117,.8),inset 0 -3px 0 #e3c77a}
+ html body .stb svg{width:20px;height:20px;order:0}
+ html body .welcome{max-width:calc(100vw - 32px)}
+ .inst{bottom:84px}
+}
+@media(max-width:360px){html body .brand b{font-size:14px}html body header.top .tt strong{font-size:18px}html body .stb span{font-size:13px}}
+@media(max-width:700px){html body .intro .eyebrow,html body #hEye{font-size:15px}}
 </style>
 </head>
 <body>
@@ -413,6 +466,9 @@ body{padding-top:0}
   </div>
 </main>
 <div class="toast" id="toast"></div>
+<button class="backb" id="backBtn" hidden aria-label="رجوع للصفحة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>رجوع</button>
+<div class="inst" id="inst" hidden role="region" aria-label="تثبيت المنصة"><img alt=""><b>ثبّت المنصة على جوالك</b><button class="go" id="instGo">تثبيت</button><button class="x" id="instX" aria-label="إغلاق">×</button></div>
+<div class="ios" id="iosTip" hidden>للتثبيت على الآيفون: اضغط زر <b>المشاركة</b> ⬆️ أسفل المتصفح، ثم اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</div>
 <footer><b>ثانوية المشكاة الأهلية</b><small>قسم الحاسب الآلي والتقنية الرقمية بالمدارس</small></footer>
 
 <script>
@@ -623,7 +679,7 @@ function ind(k){
  show('vInd');
 }
 
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));$('#homeBtn').hidden=id==='vHome';scrollTo(0,0)}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));$('#homeBtn').hidden=id==='vHome';$('#backBtn').hidden=id==='vHome';scrollTo(0,0)}
 function route(){const h=location.hash;let m;
  const mid=/^#mid(-|$)/.test(h);setStage(mid?'mid':'sec');const hh=mid?'#'+h.slice(5):h;
  if(h==='#mid-files')return mfiles();
@@ -673,7 +729,7 @@ document.addEventListener('keydown',e=>{const m=location.hash.match(/^#(?:mid-)?
 $('#homeBtn').onclick=()=>{location.hash=STAGE==='mid'?'mid':''};
 $('#fsBtn').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}};
 if(COUNSEL)$('#counsel').href=encodeURI(DIR+COUNSEL);
-addEventListener('hashchange',route);
+addEventListener('hashchange',route);window.__parentDom=function(k){return I[k]&&I[k].d};
 ring();route();
 }
 
@@ -701,5 +757,34 @@ function fit(){hh();if(!home)return;home.style.zoom=1;if(!document.getElementByI
 addEventListener('resize',fit);addEventListener('hashchange',function(){setTimeout(fit,30)});
 document.fonts&&document.fonts.ready.then(fit);if(window.ResizeObserver)new ResizeObserver(hh).observe(h);setTimeout(fit,50);fit()})();
 </script>
-</body>
+
+<script>
+(function(){var $=function(q){return document.querySelector(q)};
+/* back */
+var stk=[location.hash];addEventListener('hashchange',function(){var h=location.hash;if(stk.length>1&&stk[stk.length-2]===h)stk.pop();else stk.push(h)});
+$('#backBtn').onclick=function(){if(stk.length>1){history.back();return}
+ var h=location.hash,mid=/^#mid/.test(h),P=mid?'mid-':'',m=h.match(/ind-(\d+)/);
+ if(m&&window.__parentDom){location.hash=P+'dom-'+window.__parentDom(+m[1]);return}
+ location.hash=mid?'mid':''};
+/* stage tabs follow header bottom */
+var hd=$('header.top');function st(){var b=hd.getBoundingClientRect().bottom;document.documentElement.style.setProperty('--stgT',Math.max(14,b+14)+'px')}
+addEventListener('scroll',st,{passive:true});addEventListener('resize',st);setTimeout(st,60);st();
+/* PWA */
+if('serviceWorker'in navigator&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(function(){})}
+var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var mobile=matchMedia('(max-width:900px),(pointer:coarse)').matches;
+var inst=$('#inst'),dp=null,off=false;try{off=localStorage.getItem('instOff')==='1'}catch(_){}
+inst.querySelector('img').src=$('#brand img').src;
+function showChip(){if(!standalone&&!off)inst.hidden=false}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;showChip()});
+if(ios&&!standalone)setTimeout(showChip,1500);
+else if(mobile&&!standalone)setTimeout(function(){if(!dp)showChip()},2500);
+$('#instGo').onclick=function(){if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null;inst.hidden=true})}
+ else if(ios){var t=$('#iosTip');t.hidden=!t.hidden}
+ else{$('#iosTip').innerHTML='للتثبيت: افتح قائمة المتصفح <b>⋮</b> ثم اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.';var t=$('#iosTip');t.hidden=!t.hidden}};
+$('#instX').onclick=function(){inst.hidden=true;$('#iosTip').hidden=true;try{localStorage.setItem('instOff','1')}catch(_){}};
+addEventListener('appinstalled',function(){inst.hidden=true;$('#iosTip').hidden=true});
+})();
+</script></body>
 </html>
