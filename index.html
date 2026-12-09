@@ -427,6 +427,17 @@ header.top .btn.instb svg{width:18px;height:18px;fill:none;stroke:currentColor;s
 @media(max-width:480px){html body header.top .btn.instb span{display:none}html body header.top .btn.instb{min-width:42px;padding:0}html body .brand b{font-size:15px}}
 /* balanced desktop width */
 @media(min-width:900px){.home{margin-inline:auto}.home .intro{max-width:760px;margin-inline:auto;width:100%}}
+/* hub: continuous pulse + small welcome tip */
+.hub .pl{animation:hubp 2.4s ease-out infinite}
+.hub .p2{animation-delay:.8s}.hub .p3{animation-delay:1.6s}
+.hub .hubc{animation:hubb 2.4s ease-in-out infinite}
+.hub:hover .hubc{animation-duration:1.2s}
+@media (prefers-reduced-motion:reduce){.hub .pl,.hub .hubc{animation:none}}
+.ringbox{position:relative}
+.hubtip{position:absolute;left:50%;top:50%;width:29%;transform:translate(-50%,-50%) scale(.92);opacity:0;pointer-events:none;z-index:3;background:rgba(255,255,255,.97);border:1.5px solid #e3c77a;border-top:4px solid #b8913a;border-radius:18px;padding:9px 10px 8px;text-align:center;box-shadow:0 16px 34px -18px rgba(15,76,117,.6);transition:opacity .25s,transform .25s}
+.hubtip.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.hubtip b{display:block;font:900 clamp(12px,1.15vw,16px)/1.45 "Cairo",sans-serif;color:#b8913a}
+.hubtip span{display:block;margin-top:4px;font:700 clamp(10px,.9vw,12.5px)/1.6 "Cairo","Tajawal",sans-serif;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -445,7 +456,7 @@ header.top .btn.instb svg{width:18px;height:18px;fill:none;stroke:currentColor;s
 <main>
   <div class="view" id="vHome">
     <div class="home">
-      <div class="ringbox"><svg id="ring" viewBox="-330 -330 660 660" role="group" aria-label="المجالات والمعايير"></svg></div>
+      <div class="ringbox"><div class="hubtip" id="hubtip" aria-hidden="true"><b></b><span></span></div><svg id="ring" viewBox="-330 -330 660 660" role="group" aria-label="المجالات والمعايير"></svg></div>
       <div class="intro">
         <span class="eyebrow" id="hEye">منصة تميز - نتائج التقويم المدرسي الذاتي</span>
         <h1 id="hTitle">متوسط الأداء العام <b>٩٧٪</b></h1>
@@ -813,6 +824,13 @@ $('#instBtn').onclick=$('#instGo').onclick=function(e){e&&e.stopPropagation();if
  else{$('#iosTip').innerHTML='للتثبيت: افتح قائمة المتصفح <b>⋮</b> ثم اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.';var t=$('#iosTip');t.hidden=!t.hidden}};
 $('#instX').onclick=function(){inst.hidden=true;$('#iosTip').hidden=true;try{localStorage.setItem('instOff','1')}catch(_){}};
 addEventListener('appinstalled',function(){$('#instBtn').hidden=true;$('#iosTip').hidden=true});
+})();
+</script>
+<script>
+(function(){var r=document.getElementById('ring'),t=document.getElementById('hubtip'),on=false;
+function fill(){var ps=document.querySelectorAll('#welcome p');t.querySelector('b').textContent=ps[0]?ps[0].dataset.t:'';t.querySelector('span').textContent=ps[1]?ps[1].dataset.t:''}
+r.addEventListener('mouseover',function(e){var h=!!e.target.closest('.hub');if(h&&!on){fill();t.classList.add('on');on=true}else if(!h&&on){t.classList.remove('on');on=false}});
+r.addEventListener('mouseleave',function(){t.classList.remove('on');on=false});
 })();
 </script></body>
 </html>
