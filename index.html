@@ -453,6 +453,13 @@ header.top .btn.instb svg{width:18px;height:18px;fill:none;stroke:currentColor;s
 .mpin{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .mpin u{text-decoration:none;font-size:12.5px;font-weight:700;background:#f1f6fa;color:var(--navy);border-radius:999px;padding:2px 10px}
 .mpi small{color:var(--mute);font-size:12px}
+/* stacked domain list, wide, spaced from ring */
+@media(min-width:900px){
+ .home .dl{grid-template-columns:minmax(0,1fr);gap:10px}
+ .home .dlb{min-height:62px;padding:10px 18px}
+ .home{gap:80px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ .home .intro{max-width:820px}
+}
 </style>
 </head>
 <body>
